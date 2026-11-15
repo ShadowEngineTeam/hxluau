@@ -43,6 +43,26 @@ extern class LuauVM
 	static function load(L:cpp.RawPointer<Lua_State>, chunkname:cpp.ConstCharStar, bytecode:cpp.ConstCharStar, bytecodeSize:cpp.SizeT, env:Int):Int;
 
 	/**
+	 * Loads precompiled bytecode like `load`, but builds every function other than the main one on its
+	 * first access, so functions that never run save memory.
+	 *
+	 * Takes ownership of `owner`: `bytecode` must stay valid and unchanged until `release(owner)` is
+	 * called, once no unbuilt function of the chunk is left (possibly before `loadLazy` returns).
+	 *
+	 * @param L Lua state.
+	 * @param chunkname Chunk name (for error and debug messages).
+	 * @param bytecode The compiled bytecode.
+	 * @param bytecodeSize Length of `bytecode`.
+	 * @param env Environment index (0 for default).
+	 * @param owner Passed to `release`.
+	 * @param release Releases `owner`, or null.
+	 * @return 0 on success, or an error code.
+	 */
+	@:native('luau_loadlazy')
+	static function loadLazy(L:cpp.RawPointer<Lua_State>, chunkname:cpp.ConstCharStar, bytecode:cpp.ConstCharStar, bytecodeSize:cpp.SizeT, env:Int,
+		owner:cpp.RawPointer<cpp.Void>, release:Lua_LazyRelease):Int;
+
+	/**
 	 * Whether native codegen is supported on this platform.
 	 * @return 1 if supported, 0 otherwise.
 	 */

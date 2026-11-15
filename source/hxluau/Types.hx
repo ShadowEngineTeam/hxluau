@@ -174,6 +174,9 @@ extern class Lua_Debug
 	var userdata:cpp.RawPointer<cpp.Void>;
 }
 
+/** Called by `LuauVM.loadLazy` to release the bytecode once no unbuilt function of the chunk is left. */
+typedef Lua_LazyRelease = cpp.Callable<(owner:cpp.RawPointer<cpp.Void>) -> Void>;
+
 /** Debug hook invoked on specific VM events. */
 typedef Lua_Hook = cpp.Callable<(L:cpp.RawPointer<Lua_State>, ar:cpp.RawPointer<Lua_Debug>) -> Void>;
 
