@@ -99,7 +99,6 @@
 		<file name="${haxelib:hxluau}/project/lib/luau/VM/src/lgc.cpp" />
 		<file name="${haxelib:hxluau}/project/lib/luau/VM/src/lgcdebug.cpp" />
 		<file name="${haxelib:hxluau}/project/lib/luau/VM/src/linit.cpp" />
-		<file name="${haxelib:hxluau}/project/lib/luau/VM/src/lintlib.cpp" />
 		<file name="${haxelib:hxluau}/project/lib/luau/VM/src/lmathlib.cpp" />
 		<file name="${haxelib:hxluau}/project/lib/luau/VM/src/lmem.cpp" />
 		<file name="${haxelib:hxluau}/project/lib/luau/VM/src/lnumprint.cpp" />

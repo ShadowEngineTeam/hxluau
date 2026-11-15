@@ -88,14 +88,6 @@ extern class LuauVM
 	static function compileConstantNumber(constant:cpp.RawPointer<Lua_CompileConstant>, n:Lua_Number):Void;
 
 	/**
-	 * Sets a compile constant to a 64-bit integer.
-	 * @param constant The compile constant to set.
-	 * @param l The integer value.
-	 */
-	@:native('luau_set_compile_constant_integer64')
-	static function compileConstantInteger64(constant:cpp.RawPointer<Lua_CompileConstant>, l:haxe.Int64):Void;
-
-	/**
 	 * Sets a compile constant to a vector.
 	 * @param constant The compile constant to set.
 	 * @param x X component.

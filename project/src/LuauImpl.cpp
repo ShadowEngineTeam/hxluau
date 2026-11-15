@@ -508,17 +508,17 @@ void hxluau_set_compile_disabled_builtins(const char* const* disabledBuiltins)
 
 const char* hxluau_version_string()
 {
-    return "Luau 0.746";
+    return "Luau 0.747";
 }
 
 const char* hxluau_version_release()
 {
-    return "Luau 0.746";
+    return "Luau 0.747";
 }
 
 int hxluau_version_num()
 {
-    return 745;
+    return 747;
 }
 
 // Tracks whether the caller opted into codegen counter recording. The real gate is

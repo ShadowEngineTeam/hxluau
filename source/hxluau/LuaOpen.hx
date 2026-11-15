@@ -58,10 +58,6 @@ extern class LuaOpen
 	@:native('::String(LUA_VECLIBNAME)')
 	static var VECLIBNAME(default, null):String;
 
-	/** Global name the `integer` library registers under. */
-	@:native('::String(LUA_INTLIBNAME)')
-	static var INTLIBNAME(default, null):String;
-
 	/**
 	 * Opens the `base` library.
 	 * @param L Lua state.
@@ -157,14 +153,6 @@ extern class LuaOpen
 	 */
 	@:native('luaopen_vector')
 	static function vector(L:cpp.RawPointer<Lua_State>):Int;
-
-	/**
-	 * Opens the `integer` library.
-	 * @param L Lua state.
-	 * @return Number of results pushed.
-	 */
-	@:native('luaopen_integer')
-	static function integer(L:cpp.RawPointer<Lua_State>):Int;
 
 	#if !HXLUAU_DISABLE_FFI
 	/**

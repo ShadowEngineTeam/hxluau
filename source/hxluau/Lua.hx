@@ -134,10 +134,6 @@ extern class Lua
 	@:native('LUA_TTHREAD')
 	static var TTHREAD:Int;
 
-	/** Type for 64-bit integer. */
-	@:native('LUA_TINTEGER')
-	static var TINTEGER:Int;
-
 	/** Type for vector. */
 	@:native('LUA_TVECTOR')
 	static var TVECTOR:Int;
@@ -1293,15 +1289,6 @@ extern class Lua
 	static function pcallyieldable(L:cpp.RawPointer<Lua_State>, nargs:Int, nresults:Int, errfunc:Int):Int;
 
 	/**
-	 * Whether the value is a 64-bit integer.
-	 * @param L Lua state.
-	 * @param idx Stack index.
-	 * @return 1 if int64, 0 otherwise.
-	 */
-	@:native('lua_isinteger64')
-	static function isinteger64(L:cpp.RawPointer<Lua_State>, idx:Int):Int;
-
-	/**
 	 * Whether the value is a Lua function (not a C function).
 	 * @param L Lua state.
 	 * @param idx Stack index.
@@ -1350,16 +1337,6 @@ extern class Lua
 	static function tovector(L:cpp.RawPointer<Lua_State>, idx:Int):cpp.RawConstPointer<Lua_VectorType>;
 
 	/**
-	 * Converts the value to a 64-bit integer.
-	 * @param L Lua state.
-	 * @param idx Stack index.
-	 * @param isinteger Receives 1 if the value was an integer.
-	 * @return The 64-bit value.
-	 */
-	@:native('lua_tointeger64')
-	static function tointeger64(L:cpp.RawPointer<Lua_State>, idx:Int, isinteger:cpp.RawPointer<Int>):haxe.Int64;
-
-	/**
 	 * Returns the buffer data and its length.
 	 * @param L Lua state.
 	 * @param idx Stack index.
@@ -1377,14 +1354,6 @@ extern class Lua
 	 */
 	@:native('lua_tolightuserdata')
 	static function tolightuserdata(L:cpp.RawPointer<Lua_State>, idx:Int):cpp.RawPointer<cpp.Void>;
-
-	/**
-	 * Pushes a 64-bit integer.
-	 * @param L Lua state.
-	 * @param n The value.
-	 */
-	@:native('lua_pushinteger64')
-	static function pushinteger64(L:cpp.RawPointer<Lua_State>, n:haxe.Int64):Void;
 
 	/**
 	 * Pushes an unsigned integer.
@@ -1709,14 +1678,6 @@ extern class Lua
 	 */
 	@:native('lua_userdatadirectfield_setboolean')
 	static function userdatadirectfield_setboolean(result:cpp.RawPointer<cpp.Void>, b:Int):Void;
-
-	/**
-	 * Writes a 64-bit integer into a direct-field result slot.
-	 * @param result Result slot.
-	 * @param n The value.
-	 */
-	@:native('lua_userdatadirectfield_setinteger64')
-	static function userdatadirectfield_setinteger64(result:cpp.RawPointer<cpp.Void>, n:haxe.Int64):Void;
 
 	/**
 	 * Writes nil into a direct-field result slot.

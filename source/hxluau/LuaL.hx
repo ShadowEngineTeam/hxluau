@@ -412,25 +412,6 @@ extern class LuaL
 	static function optboolean(L:cpp.RawPointer<Lua_State>, narg:Int, def:Int):Int;
 
 	/**
-	 * Checks that an argument is a 64-bit integer and returns it.
-	 * @param L Lua state.
-	 * @param numArg Argument index.
-	 * @return The 64-bit integer.
-	 */
-	@:native('luaL_checkinteger64')
-	static function checkinteger64(L:cpp.RawPointer<Lua_State>, numArg:Int):haxe.Int64;
-
-	/**
-	 * Returns a 64-bit integer argument, or `def` if absent or nil.
-	 * @param L Lua state.
-	 * @param nArg Argument index.
-	 * @param def Default value.
-	 * @return The 64-bit integer.
-	 */
-	@:native('luaL_optinteger64')
-	static function optinteger64(L:cpp.RawPointer<Lua_State>, nArg:Int, def:haxe.Int64):haxe.Int64;
-
-	/**
 	 * Checks that an argument is an unsigned integer and returns it.
 	 * @param L Lua state.
 	 * @param numArg Argument index.
