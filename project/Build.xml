@@ -207,7 +207,6 @@
 	</files>
 
 	<files id="libffi">
-		<assembler name="${haxelib:hxluau}/project/ml64wrap.cmd" />
 		<compilerflag value="-I${haxelib:hxluau}/project/lib/custom/libffi/include" />
 		<compilerflag value="-I${haxelib:hxluau}/project/lib/libffi/src" />
 		<compilerflag value="-DFFI_BUILDING" />
