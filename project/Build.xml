@@ -2,6 +2,9 @@
 <xml>
 	<pragma once="true" />
 
+	<!-- FFI is not supported on emscripten (yet) -->
+	<set name="HXLUAU_DISABLE_FFI" value="1" if="emscripten" />
+
 	<files id="haxe">
 		<!-- we copy Ast, Bytecode, Compiler, CodeGen, Common and VM includes to custom due to Luau source being messy -->
 		<compilerflag value="-I${haxelib:hxluau}/project/lib/custom/luau/include" />

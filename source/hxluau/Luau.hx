@@ -180,7 +180,7 @@ extern class Luau
 	@:native("hxluau_counter_support_enabled")
 	static function counterSupportEnabled():Int;
 
-	#if !HXLUAU_DISABLE_FFI
+	#if !(HXLUAU_DISABLE_FFI || emscripten)
 	/**
 	 * Opens the cffi library (libffi-based C FFI) into a state.
 	 * @param L Lua state.

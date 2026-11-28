@@ -154,7 +154,7 @@ extern class LuaOpen
 	@:native('luaopen_vector')
 	static function vector(L:cpp.RawPointer<Lua_State>):Int;
 
-	#if !HXLUAU_DISABLE_FFI
+	#if !(HXLUAU_DISABLE_FFI || emscripten)
 	/**
 	 * Opens the cffi library, leaving its module table on the stack.
 	 * Register it globally with `Lua.setglobal(vm, "ffi")` (or use `Cffi.register`).
