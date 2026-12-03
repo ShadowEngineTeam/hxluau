@@ -475,6 +475,20 @@ ffi_closure_raw_THISCALL PROC C
 	mov	[esp], ebx
 	call	DWORD PTR [eax + FFI_TRAMPOLINE_SIZE + 4]	; call cl->fun
 
+	; The callee pops its stack arguments, and we also pop the ecx
+	; slot pushed above: cif->bytes bytes, or 4 when there are no
+	; arguments.  Move the return address to the top of the popped
+	; area and remember where it is for e5.
+	mov	ecx, [ebx + 16]				; load cif->bytes
+	cmp	ecx, 4
+	jae	raw_T_pop
+	mov	ecx, 4
+raw_T_pop:
+	lea	ecx, [esp + raw_closure_T_FS + ecx]	; compute popped esp
+	mov	edx, [esp + raw_closure_T_FS]		; move return address
+	mov	[ecx], edx
+	mov	[esp + raw_closure_T_FS - 8], ecx
+
 	mov	eax, [ebx + 20]				; load cif->flags
 	and	eax, X86_RET_TYPE_MASK
 	lea	ecx, [load_table5 + eax*8]
@@ -522,8 +536,9 @@ load_table5:
 	ALIGN	8
 	; 9: X86_RET_VOID
 e5:
-	add	esp, raw_closure_T_FS
-	ret	4
+	; Pop the frame, the ecx slot and the stack arguments.
+	mov	esp, [esp + raw_closure_T_FS - 8]
+	ret
 	ALIGN	8
 	; 10: X86_RET_STRUCTPOP
 	add	esp, raw_closure_T_FS
