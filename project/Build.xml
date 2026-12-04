@@ -219,7 +219,6 @@
 		<file name="${haxelib:hxluau}/project/lib/libffi/src/prep_cif.c" />
 		<file name="${haxelib:hxluau}/project/lib/libffi/src/types.c" />
 		<file name="${haxelib:hxluau}/project/lib/libffi/src/raw_api.c" />
-		<file name="${haxelib:hxluau}/project/lib/libffi/src/java_raw_api.c" />
 		<file name="${haxelib:hxluau}/project/lib/libffi/src/closures.c" />
 		<file name="${haxelib:hxluau}/project/lib/libffi/src/tramp.c" />
 		<file name="${haxelib:hxluau}/project/lib/libffi/src/debug.c" />
