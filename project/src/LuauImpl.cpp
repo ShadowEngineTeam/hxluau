@@ -5,6 +5,7 @@
 #include "lualib.h"
 #include "luacode.h"
 #include "luacodegen.h"
+#include "HxDebug.h"
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -246,6 +247,9 @@ int hxluau_load_buffer(lua_State* L, const char* chunkname, const char* source, 
 {
     GcGuard gc(L);
 
+    if (hxluau_is_dump(source, sourceSize))
+        return hxluau_load_dump(L, chunkname, source, sourceSize);
+
     const char* src = stripBOM(source, sourceSize);
 
     size_t bytecodeSize;
@@ -258,6 +262,8 @@ int hxluau_load_buffer(lua_State* L, const char* chunkname, const char* source, 
     }
 
     int loadResult = luau_load(L, chunkname, bytecode, bytecodeSize, 0);
+    if (loadResult == 0)
+        hxluau_keep_bytecode(L, bytecode, bytecodeSize);
 
     if (loadResult == 0)
         ensure_codegen_and_compile(L);
@@ -283,6 +289,8 @@ int hxluau_loadstring_wrapper(lua_State* L, const char* s)
     }
 
     int loadResult = luau_load(L, "string", bytecode, bytecodeSize, 0);
+    if (loadResult == 0)
+        hxluau_keep_bytecode(L, bytecode, bytecodeSize);
 
     if (loadResult == 0)
         ensure_codegen_and_compile(L);
@@ -336,6 +344,8 @@ int hxluau_loadfile_wrapper(lua_State* L, const char* filename)
     if (haveCached)
     {
         loadResult = luau_load(L, filename, cached.data(), cached.size(), 0);
+        if (loadResult == 0)
+            hxluau_keep_bytecode(L, cached.data(), cached.size());
     }
     else
     {
@@ -349,6 +359,8 @@ int hxluau_loadfile_wrapper(lua_State* L, const char* filename)
         }
 
         loadResult = luau_load(L, filename, bytecode, bytecodeSize, 0);
+        if (loadResult == 0)
+            hxluau_keep_bytecode(L, bytecode, bytecodeSize);
         BytecodeCache::put(filename, h, bytecode, bytecodeSize);
         free(bytecode);
     }

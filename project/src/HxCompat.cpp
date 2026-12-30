@@ -7,6 +7,7 @@
 #include "lua.h"
 #include "lualib.h"
 #include "HxCompat.h"
+#include "HxDebug.h"
 #include "LuauImpl.h"
 #ifndef HXLUAU_DISABLE_REQUIRE
 #include "HxRequire.h"
@@ -1380,6 +1381,7 @@ void hxluau_open_compat(lua_State* L)
     luaL_register(L, "debug", debugFunctions);
     luaL_register(L, "bit", bitFunctions);
     lua_pop(L, 3);
+    hxluau_open_debug(L);
     openIo(L);
     openJit(L);
     openPackage(L);

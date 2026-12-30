@@ -31,6 +31,15 @@ package.preload.greeting = function(module) return module..' loaded' end
 assert(require('greeting') == 'greeting loaded' and package.loaded.greeting == require('greeting'))
 assert(not pcall(require, 'not.there'))
 
+assert(loadstring(string.dump(function(a, b) return a + b end))(3, 4) == 7)
+assert(not pcall(string.dump, print))
+
+if jit.off then jit.off() end -- LuaJIT calls no hooks from compiled code
+debug.sethook(function() error('too long', 0) end, '', 1000)
+local ok, why = pcall(function() while true do end end)
+debug.sethook()
+assert(not ok and why == 'too long' and debug.gethook() == nil)
+
 local info = debug.getinfo(1, 'S')
 assert(info.what == 'main' and info.source == '@script.lua')
 assert(collectgarbage('count') > 0 and collectgarbage() == 0)

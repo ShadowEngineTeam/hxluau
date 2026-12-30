@@ -183,6 +183,9 @@
 			<file name="${haxelib:hxluau}/project/lib/luau/CLI/src/VfsNavigator.cpp" />
 		</section>
 
+		<compilerflag value="-I${haxelib:hxluau}/project/include" />
+		<file name="${haxelib:hxluau}/project/src/HxDebug.cpp" />
+
 		<!-- Luau.Inliner -->
 		<file name="${haxelib:hxluau}/project/lib/luau/Inliner/src/JitInliner.cpp" />
 		<file name="${haxelib:hxluau}/project/lib/luau/Inliner/src/luajitinliner.cpp" />
