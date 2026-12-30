@@ -23,6 +23,7 @@
 		</section>
 
 		<file name="${haxelib:hxluau}/project/src/LuauImpl.cpp" />
+		<file name="${haxelib:hxluau}/project/src/HxCompat.cpp" />
 		<file name="${haxelib:hxluau}/project/src/HxRequire.cpp" unless="HXLUAU_DISABLE_REQUIRE" />
 	</files>
 
