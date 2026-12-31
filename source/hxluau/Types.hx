@@ -258,8 +258,8 @@ extern class LuaL_Buffer
  * VM behavior callbacks (`lua_Callbacks`), shared by all coroutines.
  * Obtain with `Lua.callbacks(L)`.
  *
- * Note that C function-pointer fields cannot be set from Haxe due to ABI
- * differences. Use hxluau helpers instead, such as `Luau.enableAutoCompile`.
+ * Set a callback with `cpp.Callable.fromStaticFunction`. `Luau.enableAutoCompile`
+ * takes `interrupt` for itself.
  */
 @:buildXml('<include name="${haxelib:hxluau}/project/Build.xml" />')
 @:include('lua.h')
@@ -270,6 +270,45 @@ extern class Lua_Callbacks
 {
 	/** User pointer that Luau never overwrites. */
 	var userdata:cpp.RawPointer<cpp.Void>;
+
+	/** Safepoints (loop back edges, calls, returns, GC). */
+	var interrupt:cpp.Callable<(L:cpp.RawPointer<Lua_State>, gc:Int) -> Void>;
+
+	/** Unprotected error, when longjmp is used. */
+	var panic:cpp.Callable<(L:cpp.RawPointer<Lua_State>, errcode:Int) -> Void>;
+
+	/** `L` was created (`LP` is its parent) or destroyed (`LP` is null). */
+	var userthread:cpp.Callable<(LP:cpp.RawPointer<Lua_State>, L:cpp.RawPointer<Lua_State>) -> Void>;
+
+	/** Assigns an atom id to a new string. */
+	var useratom:cpp.Callable<(L:cpp.RawPointer<Lua_State>, s:cpp.ConstCharStar, l:cpp.SizeT) -> cpp.Int16>;
+
+	/** Before a finalizer is attached to `co`. Experimental, behind a Debug flag. */
+	var userfinalizer:cpp.Callable<(L:cpp.RawPointer<Lua_State>, co:cpp.RawPointer<Lua_State>) -> Void>;
+
+	/** A BREAK instruction was hit. */
+	var debugbreak:cpp.Callable<(L:cpp.RawPointer<Lua_State>, ar:cpp.RawPointer<Lua_Debug>) -> Void>;
+
+	/** After each instruction in single step mode. */
+	var debugstep:cpp.Callable<(L:cpp.RawPointer<Lua_State>, ar:cpp.RawPointer<Lua_Debug>) -> Void>;
+
+	/** Execution was interrupted by a break in another thread. */
+	var debuginterrupt:cpp.Callable<(L:cpp.RawPointer<Lua_State>, ar:cpp.RawPointer<Lua_Debug>) -> Void>;
+
+	/** A protected call resulted in an error. */
+	var debugprotectederror:cpp.Callable<(L:cpp.RawPointer<Lua_State>) -> Void>;
+
+	/** After a heap object or array is allocated. */
+	var onallocate:cpp.Callable<(L:cpp.RawPointer<Lua_State>, block:cpp.RawPointer<cpp.Void>, osize:cpp.SizeT, nsize:cpp.SizeT, memcat:cpp.UInt8, tt:Int, tag:Int) -> Void>;
+
+	/** Before `lua_resume` runs a coroutine. */
+	var preresume:cpp.Callable<(L:cpp.RawPointer<Lua_State>) -> Void>;
+
+	/** After `lua_resume` returns. */
+	var postresume:cpp.Callable<(L:cpp.RawPointer<Lua_State>) -> Void>;
+
+	/** Before a heap object or array is freed. */
+	var onfree:cpp.Callable<(L:cpp.RawPointer<Lua_State>, block:cpp.RawPointer<cpp.Void>) -> Void>;
 }
 
 /** One name and function entry for registering a library (`luaL_Reg`). */
