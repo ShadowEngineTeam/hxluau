@@ -871,6 +871,10 @@ extern class Lua
 	@:native('LUA_GCISRUNNING')
 	static var GCISRUNNING:Int;
 
+	/** GC option to query whether the collector is paused; a step unpauses it. */
+	@:native('LUA_GCISPAUSED')
+	static var GCISPAUSED:Int;
+
 	/**
 	 * Controls the garbage collector.
 	 * @param L Lua state.
